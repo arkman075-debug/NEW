@@ -1,0 +1,2 @@
+Step 1: Start py app.py
+step 2: paste this in cmd by folder cloudflared tunnel --url http://localhost:5000
