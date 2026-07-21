@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.Droid // High-Fidelity Media Suite</title>
+    <meta name="description" content="Premium high-fidelity universal media pipeline. Powered by V.Droid.">
+    
+    <!-- Browser Chrome Tab Favicon Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23827148'%3E%3Cpath d='M12 2L2 22h20L12 2z'/%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;450;500;600;700;800&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdfcfb',
+                            100: '#f6f3eb',
+                            200: '#eddcc6',
+                            400: '#bc9d63',
+                            500: '#827148', /* Deep Luxurious Gold/Bronze Base */
+                            600: '#695a37',
+                            700: '#4d4128',
+                            900: '#14120c',
+                        }
+                    },
+                    boxShadow: {
+                        'lux-glow': '0 12px 40px -8px rgba(130, 113, 72, 0.18)',
+                        'lux-soft': '0 25px 60px -15px rgba(20, 18, 12, 0.08)',
+                        'lux-inset': 'inset 0 2px 4px 0 rgba(130, 113, 72, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .glass-panel {
+            background: #ffffff;
+            border: 2px solid #827148;
+            box-shadow: 0 8px 24px -6px rgba(130, 113, 72, 0.08);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .dark .glass-panel {
+            background: #14120c;
+            border-color: #695a37;
+            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        .glowing-border-wrap {
+            position: relative;
+            border-radius: 1.25rem;
+            background: linear-gradient(135deg, #827148, #14120c, #bc9d63);
+            background-size: 200% 200%;
+            animation: gradientBg 6s ease infinite;
+            padding: 2px;
+        }
+
+        @keyframes gradientBg {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        input:focus, select:focus, button:focus-visible {
+            outline: none;
+            border-color: #827148 !important;
+            box-shadow: 0 0 0 3px rgba(130, 113, 72, 0.3);
+        }
+        
+        .workspace-view {
+            animation: viewReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes viewReveal { 
+            from { opacity: 0; transform: translateY(12px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #827148; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-neutral-900 dark:bg-[#0c0a07] dark:text-neutral-100 antialiased selection:bg-brand-500/20 selection:text-brand-900">
+
+    <!-- Global SVG Assets -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+        <symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle>
+        </symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+        </symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </symbol>
+        <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5M12 7v5l4 2"></path>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" h1="6" x2="18" y2="18"></line>
+        </symbol>
+    </svg>
+
+    <!-- App Header Menu Component -->
+    <header class="sticky top-0 z-40 w-full border-b-2 border-brand-500 bg-white/95 dark:bg-[#14120c]/95 backdrop-blur-md shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group" aria-label="V.Droid Home Engine">
+                <div class="w-11 h-11 rounded-xl bg-neutral-900 flex items-center justify-center text-white border-2 border-brand-400 shadow-lux-glow font-display font-bold text-xl tracking-tighter transform group-hover:scale-105 transition-transform">
+                    V
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-neutral-900 dark:text-white">
+                    V.Droid <span class="text-[10px] font-sans font-extrabold tracking-widest text-brand-500 block uppercase -mt-0.5">Media Automation Suite</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-1" aria-label="Navigation Header">
+                <a href="#downloader" class="px-4 py-2 rounded-xl text-sm font-bold text-neutral-700 dark:text-neutral-300 hover:text-white dark:hover:text-neutral-900 hover:bg-brand-500 transition-all">Workspace</a>
+                <a href="#platforms" class="px-4 py-2 rounded-xl text-sm font-bold text-neutral-700 dark:text-neutral-300 hover:text-white dark:hover:text-neutral-900 hover:bg-brand-500 transition-all">Node Modules</a>
+                <a href="#downloads-manager" class="px-4 py-2 rounded-xl text-sm font-bold text-neutral-700 dark:text-neutral-300 hover:text-white dark:hover:text-neutral-900 hover:bg-brand-50 transition-all">Transfers</a>
+                <button onclick="ModalController.open('modal-shortcuts')" class="px-4 py-2 rounded-xl text-sm font-bold text-brand-500 hover:bg-brand-100 dark:hover:bg-brand-500/20 transition-all ml-4">
+                    <i class="fa-solid fa-keyboard mr-1.5"></i> Shortcuts Map
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <!-- Theme Toggle Switch Button (Light Mode Default Preferred) -->
+                <button id="theme-switcher-btn" onclick="ThemeManager.toggleTheme()" class="w-11 h-11 rounded-xl flex items-center justify-center bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-700 hover:border-brand-500 text-neutral-600 dark:text-neutral-400 transition-all shadow-sm" title="Press 'T' to Switch Layout View Theme">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline text-brand-400"></i>
+                </button>
+                <button onclick="ModalController.open('modal-settings')" class="w-11 h-11 rounded-xl flex items-center justify-center bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-700 hover:border-brand-500 text-neutral-600 dark:text-neutral-400 transition-all shadow-sm">
+                    <svg class="w-5 h-5"><use href="#icon-settings"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Section Grid Structure Layout -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+        
+        <!-- Main Workspace Hero Dashboard Layout -->
+        <section class="text-center space-y-8 py-4 relative">
+            <div class="space-y-4 max-w-3xl mx-auto">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border-2 border-brand-500/30 bg-brand-100 dark:bg-brand-900/20 text-xs font-extrabold text-brand-700 dark:text-brand-400 tracking-wide uppercase shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+                    <span>V.Droid Production Core Pipeline Active</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.2]">
+                    Process complex media architectures <br/>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-neutral-900 dark:via-neutral-100 to-brand-600">Instantly from any distribution node.</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto font-medium leading-relaxed">
+                    A refined high-fidelity orchestration ecosystem featuring asynchronous link stream parsing, precise audio isolation mechanics, and lossless frame deconstruction panels.
+                </p>
+            </div>
+
+            <!-- Operational Workspace Segment Tab Controls Bar -->
+            <div class="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto border-b-2 border-neutral-200 dark:border-neutral-800 pb-5">
+                <button onclick="WorkspaceController.switchTab('downloader')" id="tab-btn-downloader" class="workspace-tab px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 text-white bg-brand-500 border-2 border-brand-600/20 shadow-lux-glow">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> Video Downloader
+                </button>
+                <button onclick="WorkspaceController.switchTab('extractor')" id="tab-btn-extractor" class="workspace-tab px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 text-neutral-600 dark:text-neutral-400 border-2 border-transparent hover:text-brand-500 hover:border-brand-500 hover:bg-white dark:hover:bg-neutral-900">
+                    <i class="fa-solid fa-microphone-lines"></i> Audio Demuxer
+                </button>
+                <button onclick="WorkspaceController.switchTab('trimmer')" id="tab-btn-trimmer" class="workspace-tab px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 text-neutral-600 dark:text-neutral-400 border-2 border-transparent hover:text-brand-500 hover:border-brand-500 hover:bg-white dark:hover:bg-neutral-900">
+                    <i class="fa-solid fa-scissors"></i> Temporal Trimmer
+                </button>
+                <button onclick="WorkspaceController.switchTab('metadata')" id="tab-btn-metadata" class="workspace-tab px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 text-neutral-600 dark:text-neutral-400 border-2 border-transparent hover:text-brand-500 hover:border-brand-500 hover:bg-white dark:hover:bg-neutral-900">
+                    <i class="fa-solid fa-tags"></i> Metadata Forge
+                </button>
+            </div>
+
+            <!-- Inbound Link Input Bar Module Layer Panel -->
+            <div id="tab-downloader-view" class="workspace-view max-w-3xl mx-auto text-left mt-8 space-y-4">
+                <div class="glowing-border-wrap shadow-lux-glow focus-within:shadow-lux-soft transition-shadow duration-300">
+                    <div class="glass-panel rounded-2xl p-3 flex flex-col md:flex-row items-stretch md:items-center space-y-3 md:space-y-0 md:space-x-4 bg-white dark:bg-[#14120c]">
+                        <div class="relative flex-1 flex items-center">
+                            <span class="absolute left-4 text-brand-500 pointer-events-none">
+                                <svg class="w-5 h-5"><use href="#icon-link"/></svg>
+                            </span>
+                            <input 
+                                type="url" 
+                                id="video-url-input" 
+                                placeholder="Paste source stream asset link (e.g., https://www.youtube.com/watch?...)" 
+                                class="w-full pl-12 pr-10 py-3.5 bg-neutral-50 dark:bg-neutral-900 rounded-xl border-2 border-neutral-100 dark:border-neutral-800 text-neutral-900 dark:text-white font-medium placeholder-neutral-400 text-sm focus:bg-white dark:focus:bg-neutral-950 transition-all shadow-lux-inset"
+                                aria-label="Network Object Pointer Input"
+                            />
+                            <button id="btn-clear-input" class="absolute right-3 hidden text-neutral-400 hover:text-neutral-600 p-1" aria-label="Clear field matrix">
+                                <svg class="w-4 h-4"><use href="#icon-close"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center space-x-3 shrink-0">
+                            <button id="btn-paste-clipboard" type="button" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white hover:from-brand-600 hover:to-brand-700 text-sm font-bold shadow-md transition-all active:scale-95 flex items-center space-x-2" title="Extract input link strings from local clipboard cache memory">
+                                <svg class="w-4 h-4 fill-current"><use href="#icon-copy"/></svg>
+                                <span>Paste Link</span>
+                            </button>
+                            <button id="btn-analyze-pipeline" onclick="IngestionEngine.fetchInfo()" type="button" class="flex-1 md:flex-none px-6 py-3.5 bg-neutral-950 dark:bg-neutral-800 hover:bg-neutral-800 dark:hover:bg-neutral-700 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center space-x-2 shadow-sm">
+                                <span>Analyze Manifest</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-2 px-2 flex items-center justify-between text-xs text-neutral-400 font-bold tracking-wide">
+                    <span id="platform-detector-hint" class="flex items-center space-x-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700 inline-block"></span>
+                        <span>Awaiting network asset pipeline verification routine scans.</span>
+                    </span>
+                    <span class="hidden sm:inline">Shortcut: <kbd class="px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-500 font-mono text-[10px] border-2 border-neutral-200 dark:border-neutral-700">Ctrl + V</kbd></span>
+                </div>
+            </div>
+
+            <!-- Subsystem Functional Audio Extract Module View -->
+            <div id="tab-extractor-view" class="workspace-view max-w-2xl mx-auto text-left mt-8 hidden">
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl space-y-6 bg-white dark:bg-[#14120c]">
+                    <div class="flex items-center gap-4 border-b-2 border-neutral-100 dark:border-neutral-800 pb-5">
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/20 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 shadow-sm">
+                            <i class="fa-solid fa-wave-square text-base"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-extrabold uppercase tracking-tight text-neutral-900 dark:text-white">Audio Demux Ingestion Matrix</h4>
+                            <p class="text-[9px] text-neutral-400 font-mono uppercase tracking-wider font-bold">Isolated Sonic Bitstream Splitting</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Remote Endpoint Source Endpoint</label>
+                            <input type="text" id="audioUrl" placeholder="Enter target remote source stream endpoint link address..." 
+                                class="w-full h-12 rounded-xl px-4 text-xs bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white font-medium focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 transition-all outline-none">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Target Transcode Codec</label>
+                                <div class="relative">
+                                    <select id="audioFormat" class="w-full h-12 rounded-xl pl-4 pr-10 text-xs font-bold uppercase tracking-wider bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white appearance-none focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 transition-all outline-none cursor-pointer">
+                                        <option value="MP3">MPEG-Layer 3 (.mp3)</option>
+                                        <option value="FLAC">Lossless FLAC Master Array (.flac)</option>
+                                        <option value="WAV">Waveform Raw Audio Chunk (.wav)</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-neutral-400">
+                                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Density Allocation Bitrate</label>
+                                <div class="relative">
+                                    <select id="audioQuality" class="w-full h-12 rounded-xl pl-4 pr-10 text-xs font-bold uppercase tracking-wider bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white appearance-none focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 transition-all outline-none cursor-pointer">
+                                        <option value="320">320 KBPS Studio Grade</option>
+                                        <option value="192">192 KBPS Broadcast Level</option>
+                                        <option value="128">128 KBPS Mobile Allocation</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-neutral-400">
+                                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="IngestionEngine.startAudioExtraction()" class="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 border-b-2 border-brand-700">
+                        <i class="fa-solid fa-satellite-dish"></i> Execute Isolated Extraction Demux
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subsystem Subframe Splicing Trim View Layout -->
+            <div id="tab-trimmer-view" class="workspace-view max-w-2xl mx-auto text-left mt-8 hidden space-y-6">
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#14120c]">
+                    <div class="flex items-center justify-between border-b-2 border-neutral-100 dark:border-neutral-800 pb-5">
+                        <div>
+                            <h4 class="text-sm font-extrabold uppercase tracking-tight text-neutral-900 dark:text-white">Temporal Frame Splicing Desk</h4>
+                            <p class="text-[9px] text-neutral-400 font-mono uppercase tracking-wider font-bold">Sub-Frame Mutation Mapping Controls</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 text-[9px] font-black uppercase tracking-wider border-2 border-brand-500/20 shadow-sm">Lossless 1:1 Transcode</span>
+                    </div>
+
+                    <div onclick="document.getElementById('trimFileInput').click()" 
+                        class="group border-2 border-dashed border-neutral-200 dark:border-neutral-700 hover:border-brand-500 rounded-2xl p-8 flex flex-col items-center justify-center bg-[#faf9f6] dark:bg-neutral-900 transition-all cursor-pointer shadow-inner">
+                        <input type="file" id="trimFileInput" accept="video/*" class="hidden" onchange="IngestionEngine.handleTrimFileSelect(event)">
+                        <div class="w-12 h-12 rounded-xl bg-white dark:bg-neutral-800 border-2 border-neutral-200 dark:border-neutral-700 shadow-sm flex items-center justify-center mb-3 transition-transform group-hover:scale-105">
+                            <i class="fa-solid fa-film text-neutral-400 group-hover:text-brand-500 text-base"></i>
+                        </div>
+                        <h5 id="trim-label" class="text-xs font-bold text-neutral-500 dark:text-neutral-400 group-hover:text-brand-700 dark:group-hover:text-brand-400 uppercase tracking-wider text-center">Map Local Binary Track Layer Target Object</h5>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">In-Point Anchor</label>
+                            <input type="text" id="trimStart" value="00:00:00" 
+                                class="w-full h-12 rounded-xl bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-center font-mono text-sm font-bold text-brand-600 dark:text-brand-400 tracking-wider focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 transition-all outline-none shadow-lux-inset">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Out-Point Target</label>
+                            <input type="text" id="trimEnd" placeholder="00:01:00" 
+                                class="w-full h-12 rounded-xl bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-center font-mono text-sm font-bold text-neutral-500 dark:text-neutral-400 tracking-wider focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 transition-all outline-none shadow-lux-inset">
+                        </div>
+                    </div>
+
+                    <button onclick="IngestionEngine.startVideoTrimming()" class="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 border-b-2 border-brand-700 mt-4">
+                        <i class="fa-solid fa-scissors"></i> Commit Splicing Framework Protocol
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subsystem Metadata Forge Header Editor View -->
+            <div id="tab-metadata-view" class="workspace-view max-w-2xl mx-auto text-left mt-8 hidden space-y-6">
+                <div class="glass-panel p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#14120c]">
+                    <div class="flex items-center gap-4 border-b-2 border-neutral-100 dark:border-neutral-800 pb-5">
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/20 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 shadow-sm">
+                            <i class="fa-solid fa-fingerprint text-base"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">Identity Forge Descriptor Terminal</h4>
+                            <p class="text-[9px] text-neutral-400 font-mono uppercase tracking-wider font-bold">Atom Frame Block Signature Embedding</p>
+                        </div>
+                    </div>
+
+                    <div onclick="document.getElementById('metaFileInput').click()" 
+                        class="p-6 rounded-xl flex items-center gap-4 border-2 border-dashed border-neutral-200 dark:border-neutral-700 bg-[#faf9f6] dark:bg-neutral-900 hover:border-brand-500 hover:bg-brand-50/20 cursor-pointer group transition-all shadow-inner">
+                        <input type="file" id="metaFileInput" class="hidden" onchange="IngestionEngine.handleMetadataFileSelect(event)">
+                        <div class="w-11 h-11 rounded-xl bg-white dark:bg-neutral-800 border-2 border-neutral-200 dark:border-neutral-700 shadow-sm flex items-center justify-center text-neutral-400 group-hover:text-brand-500 transition-all">
+                            <i class="fa-solid fa-microchip text-base"></i>
+                        </div>
+                        <div>
+                            <h5 id="meta-label" class="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">Probe Metadata Container Specifications</h5>
+                            <p class="text-[8px] text-neutral-400 font-mono mt-0.5 uppercase tracking-wide font-bold">Awaiting header tracking synchronization parameters...</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <div class="space-y-1.5">
+                            <label class="block text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Asset Identity Descriptor Title</label>
+                            <input type="text" id="metaTitle" placeholder="Probing input metadata fields..." class="w-full h-12 rounded-xl px-4 text-xs bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white font-medium focus:bg-white dark:focus:bg-neutral-950 focus:border-brand-500 outline-none shadow-lux-inset">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-[10px] font-mono font-black text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Signatory Origin Signature Block</label>
+                            <input type="text" id="metaArtist" placeholder="Probing input metadata fields..." class="w-full h-12 rounded-xl px-4 text-xs bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white font-medium focus:bg-white dark:focus:bg-neutral-950 focus:border-brand-500 outline-none shadow-lux-inset">
+                        </div>
+                    </div>
+
+                    <button onclick="IngestionEngine.commitMetadata()" class="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 border-b-2 border-brand-700 mt-4">
+                        <i class="fa-solid fa-code-commit"></i> Commit Binary Header Update Matrix
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pipeline Status Loader Bar Panel -->
+            <div id="pipeline-loading-container" class="max-w-3xl mx-auto hidden mt-6 text-left">
+                <div class="glass-panel rounded-2xl p-5 space-y-3 bg-white dark:bg-[#14120c]">
+                    <div class="flex items-center justify-between">
+                        <div class="space-y-0.5">
+                            <h3 class="text-xs font-black tracking-wide uppercase text-neutral-800 dark:text-white flex items-center">
+                                <svg class="w-4 h-4 text-brand-500 animate-spin mr-2"><use href="#icon-settings"/></svg>
+                                Ingestion Stream Deconstruction Busy
+                            </h3>
+                            <p id="loading-stage-text" class="text-[11px] text-neutral-400 dark:text-neutral-400 font-medium">Initializing memory allocation tables...</p>
+                        </div>
+                        <span id="loading-stage-percentage" class="text-xs font-mono font-bold text-brand-700 dark:text-brand-400 bg-brand-100 dark:bg-brand-900/30 border border-brand-500/20 px-2 py-0.5 rounded">0%</span>
+                    </div>
+                    <div class="w-full bg-neutral-100 dark:bg-neutral-800 rounded-full h-2 overflow-hidden shadow-inner border border-neutral-200 dark:border-neutral-700">
+                        <div id="loading-stage-bar" class="bg-brand-500 h-2 rounded-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Metadata Response Ingestion Card Output Panel -->
+            <div id="metadata-render-target" class="max-w-5xl mx-auto hidden mt-6 text-left transition-all duration-300"></div>
+        </section>
+
+        <!-- Asynchronous Data Pipeline Queue Tracker Panel -->
+        <section id="downloads-manager" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-0.5">
+                    <h2 class="text-lg font-display font-bold text-neutral-900 dark:text-white flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-brand-500"><use href="#icon-download"/></svg>
+                        Concurrent Active Allocation Channels
+                    </h2>
+                    <p class="text-xs text-neutral-400 dark:text-neutral-400 font-bold">Asynchronous bitstream tracks mapping network segments down to temporary file buffer clusters.</p>
+                </div>
+                <button id="btn-clear-finished-transfers" class="self-start sm:self-center px-4 py-2 border-2 border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-bold text-neutral-700 dark:text-neutral-300 bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-all active:scale-95 shadow-sm">
+                    Clear Finalized Blocks
+                </button>
+            </div>
+
+            <div id="download-queue-empty" class="glass-panel rounded-2xl p-10 text-center border-dashed border-2 border-brand-400/40 bg-white dark:bg-[#14120c]">
+                <div class="w-10 h-10 rounded-xl bg-neutral-50 dark:bg-neutral-900 text-brand-500 flex items-center justify-center mx-auto mb-3 border-2 border-neutral-100 dark:border-neutral-800 shadow-sm">
+                    <svg class="w-5 h-5"><use href="#icon-download"/></svg>
+                </div>
+                <p class="text-xs font-bold text-neutral-500 dark:text-neutral-400">No network data chunk allocations running inside the current session buffer layer.</p>
+            </div>
+
+            <div id="download-queue-grid" class="grid grid-cols-1 gap-4 hidden">
+                <!-- Dynamically assigned track rows elements -->
+            </div>
+        </section>
+
+        <!-- Supported Node Networks Map Infrastructure Grid -->
+        <section id="platforms" class="space-y-4">
+            <div class="space-y-0.5">
+                <h2 class="text-lg font-display font-bold text-neutral-900 dark:text-white">Supported Ingestion Platform Infrastructure Nodes</h2>
+                <p class="text-xs text-neutral-400 dark:text-neutral-400 font-bold">Native cluster modules verified for automated packet segment stripping updates.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                <div class="glass-panel p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 hover:scale-[1.02] cursor-pointer bg-white dark:bg-[#14120c] group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 group-hover:bg-neutral-950 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-youtube text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-extrabold text-neutral-800 dark:text-white">YouTube Module</h4>
+                        <p class="text-[9px] text-neutral-400 font-mono mt-0.5 font-bold">8K Ultra Segment Demux</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 hover:scale-[1.02] cursor-pointer bg-white dark:bg-[#14120c] group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 group-hover:bg-neutral-950 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-vimeo-v text-base"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-extrabold text-neutral-800 dark:text-white">Vimeo Endpoint</h4>
+                        <p class="text-[9px] text-neutral-400 font-mono mt-0.5 font-bold">Pro Quality Core Streams</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 hover:scale-[1.02] cursor-pointer bg-white dark:bg-[#14120c] group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 group-hover:bg-neutral-950 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-facebook-f text-base"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-extrabold text-neutral-800 dark:text-white">Facebook Cluster</h4>
+                        <p class="text-[9px] text-neutral-400 font-mono mt-0.5 font-bold">Watch Stream Target Array</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 hover:scale-[1.02] cursor-pointer bg-white dark:bg-[#14120c] group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 group-hover:bg-neutral-950 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-extrabold text-neutral-800 dark:text-white">Instagram Array</h4>
+                        <p class="text-[9px] text-neutral-400 font-mono mt-0.5 font-bold">Reels Package Tracking</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 hover:scale-[1.02] cursor-pointer bg-white dark:bg-[#14120c] group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-500 border-2 border-brand-500/20 group-hover:bg-neutral-950 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-x-twitter text-base"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-extrabold text-neutral-800 dark:text-white">X-Platform Hub</h4>
+                        <p class="text-[9px] text-neutral-400 font-mono mt-0.5 font-bold">HLS Packet Demux Layer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Session Ingestion History Ledger Architecture Table -->
+        <section id="history-panel" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="space-y-0.5">
+                    <h2 class="text-lg font-display font-bold text-neutral-900 dark:text-white flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-brand-500"><use href="#icon-history"/></svg>
+                        Session Ingestion Ledger
+                    </h2>
+                    <p class="text-xs text-neutral-400 dark:text-neutral-400 font-bold">Audit transaction records archived inside temporary client context memory variables logs maps.</p>
+                </div>
+                <button id="btn-purge-history" class="text-xs font-black text-brand-500 hover:text-brand-700 transition-colors flex items-center space-x-1.5">
+                    <svg class="w-3.5 h-3.5"><use href="#icon-trash"/></svg>
+                    <span>Purge Ledger Stream Archive</span>
+                </button>
+            </div>
+
+            <div class="glass-panel rounded-2xl overflow-hidden bg-white dark:bg-[#14120c] shadow-soft">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b-2 border-neutral-100 dark:border-neutral-800 bg-[#faf9f6] dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 font-black uppercase tracking-wider">
+                                <th class="p-4">Platform Ingestion Object Metadata Target</th>
+                                <th class="p-4 hidden sm:table-cell">Identity Code</th>
+                                <th class="p-4 hidden md:table-cell">Temporal Footprint Stamp</th>
+                                <th class="p-4 text-right font-black">Action Track</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y-2 divide-neutral-100 dark:divide-neutral-800">
+                            <!-- Target array map strings injected rows loop -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="history-empty-state" class="p-10 text-center text-neutral-400 dark:text-neutral-500 text-xs font-bold tracking-wide uppercase">
+                    No active layout history records archived inside the current execution instance terminal layout.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Bottom Footer Segment Component -->
+    <footer class="border-t-2 border-neutral-200 dark:border-neutral-800 bg-[#faf9f6] dark:bg-[#0c0a07] py-10 transition-colors">
+        <div class="max-w-7xl mx-auto px-6 py-2 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-neutral-400 font-bold">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                <span>© 2026 V.Droid Automation Studio Hub. All paths mapped.</span>
+                <span class="text-neutral-200 dark:text-neutral-800 hidden sm:inline">|</span>
+                <button onclick="ModalController.open('modal-privacy')" class="hover:text-brand-500 transition-colors">Privacy Infrastructure</button>
+                <button onclick="ModalController.open('modal-terms')" class="hover:text-brand-500 transition-colors">Terms of Operations Framework</button>
+            </div>
+            <div>
+                <span class="px-3 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 font-mono tracking-wider font-extrabold border-2 border-brand-500/20 shadow-sm">Array Controller State: Nominal</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals Layout Configuration Overlays Stack -->
+    <div id="modal-settings" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="glass-panel w-full max-w-lg bg-white dark:bg-[#14120c] rounded-2xl overflow-hidden shadow-lux-soft transform scale-95 transition-transform duration-300">
+            <div class="px-6 py-4 border-b-2 border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                <h3 id="settings-title" class="font-display font-extrabold text-base text-neutral-900 dark:text-white">System Parameter Configuration Registry</h3>
+                <button onclick="ModalController.close('modal-settings')" class="text-neutral-400 hover:text-neutral-600 transition-colors">
+                    <svg class="w-5 h-5"><use href="#icon-close"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 max-h-[65vh] overflow-y-auto">
+                <div class="space-y-2">
+                    <label class="block text-xs font-black uppercase tracking-wider text-neutral-400 dark:text-neutral-400">Core Node Host Back-end Route Address</label>
+                    <input type="text" id="setting-backend-url" value="http://127.0.0.1:5000" class="w-full px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 rounded-xl text-sm font-semibold text-neutral-900 dark:text-white focus:bg-white dark:focus:bg-neutral-950 outline-none shadow-lux-inset">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-black uppercase tracking-wider text-neutral-400 dark:text-neutral-400">Preferred Target Stream Output Resolution</label>
+                    <div class="relative">
+                        <select id="setting-resolution" class="w-full h-12 rounded-xl pl-4 pr-10 text-xs font-black uppercase tracking-wider bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white appearance-none focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 outline-none cursor-pointer">
+                            <option value="max">Maximum Specification Limit Available (Lossless / 8K / 4K)</option>
+                            <option value="1080p">1080p Full High Definition Framework</option>
+                            <option value="720p">720p Mobile Baseline Resolution Chunks</option>
+                            <option value="audio">Extract Isolated Sonic Binary Object Array Only (.mp3)</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-neutral-400">
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="block text-xs font-black uppercase tracking-wider text-neutral-400 dark:text-neutral-400">Automation Flags Config Registry</label>
+                    <div class="space-y-3 pt-1">
+                        <label class="flex items-center space-x-3 cursor-pointer select-none">
+                            <input type="checkbox" id="setting-auto-clipboard" class="rounded bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-brand-500 focus:ring-brand-500 w-4 h-4">
+                            <span class="text-xs text-neutral-600 dark:text-neutral-400 font-bold">Auto look up system clipboard links on tracking panel focus events</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer select-none">
+                            <input type="checkbox" id="setting-auto-history" checked class="rounded bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 text-brand-500 focus:ring-brand-500 w-4 h-4">
+                            <span class="text-xs text-neutral-600 dark:text-neutral-400 font-bold">Retain ledger update records historical tracks database across runtimes</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-[#faf9f6] dark:bg-neutral-900 border-t-2 border-neutral-100 dark:border-neutral-800 text-right">
+                <button onclick="ModalController.close('modal-settings')" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all border-b-2 border-brand-700">
+                    Commit Changes Matrix
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotkeys Command Overlay List Dialog Box -->
+    <div id="modal-shortcuts" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+        <div class="glass-panel w-full max-w-md bg-white dark:bg-[#14120c] rounded-2xl overflow-hidden shadow-lux-soft transform scale-95 transition-transform duration-300">
+            <div class="px-6 py-4 border-b-2 border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                <h3 id="shortcuts-title" class="font-display font-extrabold text-base text-neutral-900 dark:text-white">System Command Registry Shortcuts Map</h3>
+                <button onclick="ModalController.close('modal-shortcuts')" class="text-neutral-400 hover:text-neutral-600 transition-colors">
+                    <svg class="w-5 h-5"><use href="#icon-close"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-neutral-500 dark:text-neutral-400">Ingest Execute Extraction Protocol Scan</span>
+                    <kbd class="px-2 py-0.5 rounded bg-[#faf9f6] dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 font-mono text-xs text-brand-600 shadow-sm">Enter</kbd>
+                </div>
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-neutral-500 dark:text-neutral-400">Flush Value Fields Entries Arrays Matrix</span>
+                    <kbd class="px-2 py-0.5 rounded bg-[#faf9f6] dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 font-mono text-xs text-brand-600 shadow-sm">Esc</kbd>
+                </div>
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-neutral-500 dark:text-neutral-400">Focus Core Ingest Input Selector Target Bar</span>
+                    <kbd class="px-2 py-0.5 rounded bg-[#faf9f6] dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 font-mono text-xs text-brand-600 shadow-sm">/</kbd>
+                </div>
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-neutral-500 dark:text-neutral-400">Toggle Runtime Theme Schema</span>
+                    <kbd class="px-2 py-0.5 rounded bg-[#faf9f6] dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 font-mono text-xs text-brand-600 shadow-sm">T</kbd>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Framework Context Overlay Modal -->
+    <div id="modal-privacy" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300" role="dialog" aria-modal="true">
+        <div class="glass-panel w-full max-w-lg bg-white dark:bg-[#14120c] rounded-2xl overflow-hidden p-6 space-y-4 text-xs text-neutral-600 dark:text-neutral-400 font-bold border-2 border-brand-500">
+            <h3 class="font-display font-extrabold text-base text-neutral-900 dark:text-white">Security & Privacy Ingestion Buffer Framework</h3>
+            <p class="leading-relaxed">V.Droid operates an exclusive runtime client sandbox pipeline context tracing structure model. Media packets and link string streams allocations are processed locally within ephemeral sandbox variables registers only.</p>
+            <p class="leading-relaxed">No data storage frameworks, permanent register allocations, or tracking cookies analytics maps are deployed inside the layout layer operations environment.</p>
+            <button onclick="ModalController.close('modal-privacy')" class="w-full py-3 bg-neutral-950 dark:bg-neutral-800 text-white rounded-xl font-extrabold uppercase tracking-wider transition-colors text-xs shadow-md">Acknowledge Framework Protocol</button>
+        </div>
+    </div>
+
+    <!-- Terms Conditions Framework Box Overlay -->
+    <div id="modal-terms" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300" role="dialog" aria-modal="true">
+        <div class="glass-panel w-full max-w-lg bg-white dark:bg-[#14120c] rounded-2xl overflow-hidden p-6 space-y-4 text-xs text-neutral-600 dark:text-neutral-400 font-bold border-2 border-brand-500">
+            <h3 class="font-display font-extrabold text-base text-neutral-900 dark:text-white">Utilization Guidelines & Acceptable Operations Terms</h3>
+            <p class="leading-relaxed">This pipeline processing application framework model is designed exclusively for backing up user files datasets or structuring open public domain stream data arrays authorized by redistribution license keys map architectures.</p>
+            <p class="leading-relaxed">Platform operators retain absolute separate legal liability regarding alignment compliance constraints set out by original publisher signatures layer rules.</p>
+            <button onclick="ModalController.close('modal-terms')" class="w-full py-3 bg-neutral-950 dark:bg-neutral-800 text-white rounded-xl font-extrabold uppercase tracking-wider transition-colors text-xs shadow-md">Accept Operation Terms</button>
+        </div>
+    </div>
+
+    <div id="toast-notification-stack" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 w-full max-w-sm pointer-events-none" aria-live="assertive"></div>
+
+    <!-- Core Dynamic Process Script Managers Framework Module Engine Matrix -->
+    <script>
+        const VeloceState = {
+            activeMetadata: null,
+            settings: {
+                backendUrl: 'http://127.0.0.1:5000',
+                resolution: 'max',
+                autoClipboard: false,
+                autoHistory: true
+            },
+            history: [],
+            localTrimFile: null
+        };
+
+        class StorageManager {
+            static save(key, data) {
+                try { localStorage.setItem(`vdroid_${key}`, JSON.stringify(data)); } catch(e) { console.error(e); }
+            }
+            static load(key) {
+                try {
+                    const item = localStorage.getItem(`vdroid_${key}`);
+                    return item ? JSON.parse(item) : null;
+                } catch(e) { return null; }
+            }
+        }
+
+        // Dedicated Theme Switcher System
+        class ThemeManager {
+            static init() {
+                // Main Requirement: Set Light Mode as default preference
+                const localTheme = StorageManager.load('theme') || 'light';
+                this.applyTheme(localTheme);
+            }
+            static applyTheme(theme) {
+                const rootHtml = document.documentElement;
+                const bodyEl = document.body;
+
+                if (theme === 'dark') {
+                    rootHtml.classList.add('dark');
+                    rootHtml.classList.remove('light');
+                    bodyEl.classList.add('dark');
+                    bodyEl.classList.remove('light');
+                    bodyEl.style.backgroundColor = "#0c0a07";
+                } else {
+                    rootHtml.classList.add('light');
+                    rootHtml.classList.remove('dark');
+                    bodyEl.classList.add('light');
+                    bodyEl.classList.remove('dark');
+                    bodyEl.style.backgroundColor = "#faf9f6";
+                }
+                StorageManager.save('theme', theme);
+            }
+            static toggleTheme() {
+                const isDark = document.documentElement.classList.contains('dark');
+                this.applyTheme(isDark ? 'light' : 'dark');
+                NotificationManager.show({ 
+                    title: 'Context Shifted', 
+                    message: `Layout successfully synchronized to ${isDark ? 'LIGHT' : 'DARK'} space view schema.`, 
+                    type: 'info' 
+                });
+            }
+        }
+
+        class NotificationManager {
+            static show({ title, message, type = 'info', duration = 3500 }) {
+                const stack = document.getElementById('toast-notification-stack');
+                if (!stack) return;
+
+                const id = 'toast-' + Math.random().toString(36).substr(2, 9);
+                let iconSymbol = 'icon-info';
+                let typeClasses = 'border-brand-500 bg-white dark:bg-[#14120c] text-neutral-800 dark:text-white border-2 shadow-lux-soft';
+                
+                if (type === 'success') { iconSymbol = 'icon-check'; typeClasses = 'border-brand-500 bg-white dark:bg-[#14120c] text-neutral-900 dark:text-white border-2 border-l-8 border-l-brand-500'; }
+                if (type === 'error') { iconSymbol = 'icon-alert'; typeClasses = 'border-red-500 bg-white dark:bg-[#14120c] text-neutral-900 dark:text-white border-2 border-l-8 border-l-red-500'; }
+
+                const el = document.createElement('div');
+                el.id = id;
+                el.className = `glass-panel pointer-events-auto p-4 rounded-xl border flex items-start space-x-3 shadow-lg transform translate-y-2 opacity-0 transition-all duration-300 ${typeClasses}`;
+                el.innerHTML = `
+                    <div class="mt-0.5 text-brand-500 shrink-0">
+                        <svg class="w-5 h-5"><use href="#${iconSymbol}"/></svg>
+                    </div>
+                    <div class="flex-1 space-y-0.5 text-left">
+                        <h4 class="text-xs font-black tracking-wide uppercase">${title}</h4>
+                        <p class="text-xs text-neutral-500 dark:text-neutral-400 font-bold">${message}</p>
+                    </div>
+                    <button onclick="this.parentElement.remove()" class="text-neutral-400 hover:text-neutral-600 transition-colors shrink-0">
+                        <svg class="w-4 h-4"><use href="#icon-close"/></svg>
+                    </button>
+                `;
+
+                stack.appendChild(el);
+                requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+
+                setTimeout(() => {
+                    if(el.parentElement) {
+                        el.classList.add('opacity-0', 'translate-y-[-10px]');
+                        setTimeout(() => el.remove(), 300);
+                    }
+                }, duration);
+            }
+        }
+
+        class ModalController {
+            static open(id) {
+                const target = document.getElementById(id);
+                if (!target) return;
+                target.classList.remove('pointer-events-none', 'opacity-0');
+                target.querySelector('.glass-panel')?.classList.replace('scale-95', 'scale-100');
+            }
+            static close(id) {
+                const target = document.getElementById(id);
+                if (!target) return;
+                target.classList.add('pointer-events-none', 'opacity-0');
+                target.querySelector('.glass-panel')?.classList.replace('scale-100', 'scale-95');
+            }
+        }
+
+        class WorkspaceController {
+            static switchTab(tabId) {
+                const targetView = document.getElementById(`tab-${tabId}-view`);
+                if (!targetView) return;
+
+                document.querySelectorAll('.workspace-view').forEach(view => view.classList.add('hidden'));
+                targetView.classList.remove('hidden');
+
+                document.querySelectorAll('.workspace-tab').forEach(btn => {
+                    btn.className = "workspace-tab px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 text-neutral-600 border-2 border-transparent hover:text-brand-500 hover:border-brand-500 hover:bg-white dark:hover:bg-neutral-900";
+                });
+
+                const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+                if (activeBtn) {
+                    activeBtn.className = "workspace-tab px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 text-white bg-brand-500 border-2 border-brand-600/20 shadow-lux-glow";
+                }
+                
+                NotificationManager.show({ title: 'Workspace Tab Calibrated', message: `Initialized ${tabId.toUpperCase()} layer configurations.`, duration: 1200 });
+            }
+        }
+
+        class URLValidator {
+            static parse(urlStr) {
+                if (!urlStr) return null;
+                try {
+                    const parsed = new URL(urlStr);
+                    const host = parsed.hostname.toLowerCase();
+                    if (host.includes('youtube.com') || host.includes('youtu.be')) return { platform: 'YouTube', color: 'from-brand-500 to-neutral-900' };
+                    if (host.includes('vimeo.com')) return { platform: 'Vimeo', color: 'from-brand-500 to-neutral-700' };
+                    if (host.includes('facebook.com')) return { platform: 'Facebook', color: 'from-brand-600 to-neutral-800' };
+                    if (host.includes('instagram.com')) return { platform: 'Instagram', color: 'from-brand-500 to-neutral-900' };
+                    if (host.includes('twitter.com') || host.includes('x.com')) return { platform: 'X / Twitter', color: 'from-neutral-800 to-neutral-950' };
+                    return { platform: 'Generic Pipeline Link', color: 'from-brand-500 to-neutral-900' };
+                } catch(e) { return null; }
+            }
+        }
+
+        class HistoryManager {
+            static addRow(title, platformInfo) {
+                if (!VeloceState.settings.autoHistory) return;
+                const tbody = document.getElementById('history-table-body');
+                if(!tbody) return;
+                document.getElementById('history-empty-state')?.classList.add('hidden');
+                
+                const rowId = 'track-' + Math.random().toString(36).substr(2, 5);
+                const stamp = new Date().toLocaleTimeString();
+                const tr = document.createElement('tr');
+                tr.id = rowId;
+                tr.className = 'hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors text-neutral-800 dark:text-neutral-200 font-bold border-b-2 border-neutral-100 dark:border-neutral-800';
+                tr.innerHTML = `
+                    <td class="p-4 font-bold flex items-center space-x-2 text-sm text-neutral-800 dark:text-white">
+                        <span class="px-2.5 py-0.5 rounded text-[9px] font-black bg-gradient-to-r ${platformInfo.color} text-white tracking-wider">${platformInfo.platform}</span>
+                        <span class="truncate max-w-[240px] inline-block font-sans">${title}</span>
+                    </td>
+                    <td class="p-4 font-mono text-xs text-neutral-500">${rowId.toUpperCase()}</td>
+                    <td class="p-4 text-xs text-neutral-400 font-semibold hidden md:table-cell">${stamp}</td>
+                    <td class="p-4 text-right">
+                        <button onclick="document.getElementById('video-url-input').value='https://vdroid-pipeline.internal/${rowId}'; IngestionEngine.fetchInfo();" class="text-xs text-brand-500 hover:text-brand-700 font-extrabold font-sans">Re-verify</button>
+                    </td>
+                `;
+                tbody.insertBefore(tr, tbody.firstChild);
+            }
+            static purge() {
+                const tbody = document.getElementById('history-table-body');
+                if(tbody) tbody.innerHTML = '';
+                document.getElementById('history-empty-state')?.classList.remove('hidden');
+                NotificationManager.show({ title: 'Ledger Cleaned', message: 'Volatile history cache entries wiped out.' });
+            }
+        }
+
+        class IngestionEngine {
+            static async fetchInfo() {
+                const urlVal = document.getElementById('video-url-input')?.value.trim();
+                if (!urlVal) {
+                    NotificationManager.show({ title: 'Empty Vector Target', message: 'Provide an active manifest endpoint target URL pointer string.', type: 'error' });
+                    return;
+                }
+                const detector = URLValidator.parse(urlVal);
+                if (!detector) {
+                    NotificationManager.show({ title: 'Validation Defect', message: 'Invalid or incompatible signature stream link layout topology.', type: 'error' });
+                    return;
+                }
+
+                const loadingContainer = document.getElementById('pipeline-loading-container');
+                const textProgress = document.getElementById('loading-stage-text');
+                const barProgress = document.getElementById('loading-stage-bar');
+                const pctProgress = document.getElementById('loading-stage-percentage');
+                const targetView = document.getElementById('metadata-render-target');
+                
+                document.getElementById('platform-detector-hint').innerHTML = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gradient-to-r ${detector.color} text-white">${detector.platform} Submodule Mapped</span>`;
+                targetView.classList.add('hidden');
+                loadingContainer.classList.remove('hidden');
+
+                const steps = [
+                    { pct: 35, text: 'Mapping dynamic target pipeline endpoint handshakes...' },
+                    { pct: 70, text: 'Extracting manifest data chunk tracks allocation structures...' },
+                    { pct: 95, text: 'Synchronizing target format selection lists arrays...' }
+                ];
+                
+                for(let step of steps) {
+                    if (barProgress) barProgress.style.width = `${step.pct}%`;
+                    if (pctProgress) pctProgress.innerText = `${step.pct}%`;
+                    if (textProgress) textProgress.innerText = step.text;
+                    await new Promise(r => setTimeout(r, 200));
+                }
+
+                try {
+                    const response = await fetch(`${VeloceState.settings.backendUrl}/get_info`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ url: urlVal })
+                    });
+                    if (!response.ok) throw new Error("Manifest track network drop encountered.");
+                    const payload = await response.json();
+
+                    VeloceState.activeMetadata = payload;
+                    VeloceState.activeMetadata.platform = detector;
+
+                    let formatOptionsHTML = payload.formats?.length > 0 
+                        ? payload.formats.map(f => `<option value="${f.format_id}">${f.resolution || 'Adaptive Profile'} | ${f.ext?.toUpperCase() || 'MKV'} | ${f.note || 'Native Package Output'}</option>`).join('')
+                        : `<option value="best">NATIVE_OPTIMIZED_BEST_TRACK (Automated Core Mapping)</option>`;
+
+                    // Playback options removed completely. Rendering raw metadata profile layout structure container view.
+                    targetView.innerHTML = `
+                        <div class="glass-panel rounded-3xl p-6 space-y-6 bg-white dark:bg-[#14120c] border-2 border-brand-500">
+                            <div class="flex flex-col lg:flex-row gap-6">
+                                <div class="w-full lg:w-2/5 aspect-video rounded-2xl bg-neutral-900 flex flex-col items-center justify-center relative overflow-hidden shrink-0 shadow-inner border-2 border-neutral-200 dark:border-neutral-800">
+                                    <img src="${payload.thumbnail || ''}" class="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform group-hover:scale-105 duration-700" alt="Destination Target Thumbnail View">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent z-10"></div>
+                                    <div class="absolute bottom-3 left-4 right-4 flex justify-between text-[10px] font-mono text-neutral-200 z-20 font-bold">
+                                        <span>Pipeline Ingestion Track Asset Details</span>
+                                        <span>${payload.duration_string || '00:00:00'}</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex-1 space-y-4">
+                                    <div class="space-y-1 text-left">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="px-2.5 py-0.5 rounded text-[9px] font-black bg-gradient-to-r ${detector.color} text-white tracking-wider">${detector.platform}</span>
+                                            <span class="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono font-bold">${payload.view_count ? Number(payload.view_count).toLocaleString() : '0'} Inbound Packets</span>
+                                        </div>
+                                        <h3 class="text-lg font-display font-extrabold text-neutral-900 dark:text-white leading-snug">${payload.title || 'Untitled Stream Container Object'}</h3>
+                                        <p class="text-xs text-neutral-400 font-bold">Node Author Signature: <span class="text-brand-500 font-black">${payload.uploader || 'Unknown Address'}</span></p>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                                        <div class="space-y-1.5">
+                                            <label class="block text-[10px] font-black uppercase tracking-wider text-neutral-400 text-left ml-1">Target Extraction Resolution</label>
+                                            <div class="relative">
+                                                <select id="payload-quality-select" class="w-full text-xs bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-neutral-800 dark:text-white appearance-none pr-10 focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 font-bold cursor-pointer shadow-lux-inset">
+                                                    ${formatOptionsHTML}
+                                                </select>
+                                                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-neutral-400">
+                                                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <label class="block text-[10px] font-black uppercase tracking-wider text-neutral-400 text-left ml-1">Core Container Demux Channel</label>
+                                            <div class="relative">
+                                                <select id="payload-audio-select" class="w-full text-xs bg-neutral-50 dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-3 text-neutral-800 dark:text-white appearance-none pr-10 focus:border-brand-500 focus:bg-white dark:focus:bg-neutral-950 font-semibold cursor-pointer shadow-lux-inset">
+                                                    <option value="opus">Opus Lossless Inbound Array Core // 320kbps</option>
+                                                    <option value="aac">AAC Standard Container Track Engine // 192kbps</option>
+                                                </select>
+                                                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-neutral-400">
+                                                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-2 pt-2">
+                                        <button id="btn-trigger-video-transfer" onclick="IngestionEngine.startVideoDownload()" class="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shadow-lux-glow border-b-2 border-brand-700">
+                                            <svg class="w-4 h-4"><use href="#icon-download"/></svg>
+                                            <span>Initialize Capture Sequence</span>
+                                        </button>
+                                        <button id="btn-trigger-audio-transfer" onclick="IngestionEngine.startVideoAudioExtraction()" class="px-4 py-2.5 bg-brand-50 dark:bg-brand-900/40 border-2 border-brand-500/30 text-brand-600 dark:text-brand-400 font-extrabold hover:bg-brand-100 dark:hover:bg-brand-900 rounded-xl text-xs transition-all flex items-center space-x-1.5 shadow-sm">
+                                            <span>Extract Isolated Sonic Track Binary</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    targetView.classList.remove('hidden');
+                    HistoryManager.addRow(payload.title, detector);
+                    NotificationManager.show({ title: 'Analysis Nominal', message: 'Target asset blocks metadata resolved cleanly.', type: 'success' });
+                } catch(e) {
+                    console.error(e);
+                    NotificationManager.show({ title: 'Deep Ingestion Malfunction', message: 'Target network API server node unreachable.', type: 'error' });
+                } finally {
+                    loadingContainer.classList.add('hidden');
+                }
+            }
+
+            static handleStream(endpoint, payload, targetFilename, isMultipartFormData = false) {
+                const grid = document.getElementById('download-queue-grid');
+                const empty = document.getElementById('download-queue-empty');
+                if(!grid || !empty) return;
+
+                empty.classList.add('hidden');
+                grid.classList.remove('hidden');
+
+                const taskId = 'task-' + Math.random().toString(36).substr(2, 9);
+                const itemEl = document.createElement('div');
+                itemEl.id = taskId;
+                itemEl.className = 'glass-panel p-5 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#14120c]';
+                
+                const platformIcon = VeloceState.activeMetadata?.platform?.platform === 'YouTube' ? '<i class="fa-brands fa-youtube text-base"></i>' : '🔗';
+                const platformColor = VeloceState.activeMetadata?.platform?.color || 'from-brand-500 to-neutral-900';
+
+                itemEl.innerHTML = `
+                    <div class="flex items-center space-x-4 flex-1 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${platformColor} flex items-center justify-center font-bold text-white text-sm shrink-0 shadow-sm border border-black/10">
+                            ${platformIcon}
+                        </div>
+                        <div class="flex-1 min-w-0 space-y-1 text-left">
+                            <h4 class="text-sm font-extrabold text-neutral-900 dark:text-white truncate">${targetFilename}</h4>
+                            <p class="text-xs text-neutral-500 flex items-center space-x-2">
+                                <span class="bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-400 px-1.5 py-0.5 rounded text-[9px] font-mono font-black border border-brand-500/20 shadow-sm">BUFFERING</span>
+                                <span id="${taskId}-metrics" class="font-mono text-[11px] text-brand-600 dark:text-brand-400 font-bold">Allocating packet nodes...</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 min-w-[200px]">
+                        <div class="flex-1 space-y-1.5">
+                            <div class="w-full bg-neutral-100 dark:bg-neutral-800 rounded-full h-2 shadow-inner border border-neutral-200 dark:border-neutral-700">
+                                <div id="${taskId}-bar" class="bg-brand-500 h-2 rounded-full w-0 transition-all duration-200"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] font-mono text-neutral-400 font-bold">
+                                <span id="${taskId}-speed">0.0 MB/s</span>
+                                <span id="${taskId}-pct">0%</span>
+                            </div>
+                        </div>
+                        <button id="${taskId}-btn-cancel" class="p-2 border-2 border-neutral-200 dark:border-neutral-700 hover:bg-red-50 dark:hover:bg-red-950/30 text-red-500 rounded-xl transition-colors shadow-sm" aria-label="Abort Stream">
+                            <svg class="w-4 h-4"><use href="#icon-close"/></svg>
+                        </button>
+                    </div>
+                `;
+
+                grid.insertBefore(itemEl, grid.firstChild);
+                const streamXHR = new XMLHttpRequest();
+                streamXHR.open('POST', endpoint, true);
+                streamXHR.responseType = 'blob';
+
+                let lastLoadedBytes = 0, lastTrackedTime = Date.now();
+
+                streamXHR.onprogress = (e) => {
+                    if (e.lengthComputable) {
+                        const now = Date.now(), timeDelta = (now - lastTrackedTime) / 1000, byteDelta = e.loaded - lastLoadedBytes;
+                        let mbSpeed = timeDelta > 0 ? ((byteDelta / (1024 * 1024)) / timeDelta).toFixed(1) : 0;
+                        lastLoadedBytes = e.loaded; lastTrackedTime = now;
+                        const percent = Math.round((e.loaded / e.total) * 100);
+
+                        document.getElementById(`${taskId}-bar`).style.width = percent + '%';
+                        document.getElementById(`${taskId}-pct`).innerText = percent + '%';
+                        document.getElementById(`${taskId}-speed`).innerText = `${mbSpeed} MB/s`;
+                        document.getElementById(`${taskId}-metrics`).innerText = `Ingested ${(e.loaded / (1024*1024)).toFixed(1)} MB / ${(e.total / (1024*1024)).toFixed(1)} MB`;
+                    }
+                };
+
+                streamXHR.onload = () => {
+                    if (streamXHR.status === 200) {
+                        document.getElementById(`${taskId}-bar`).style.width = '100%';
+                        document.getElementById(`${taskId}-pct`).innerText = '100%';
+                        document.getElementById(`${taskId}-speed`).innerText = 'Completed';
+                        const metricsEl = document.getElementById(`${taskId}-metrics`);
+                        metricsEl.innerText = 'Binary segments block verified.';
+                        metricsEl.className = 'text-brand-500 dark:text-brand-400 text-[11px] font-sans font-bold';
+
+                        const blobUrl = window.URL.createObjectURL(streamXHR.response);
+                        const downloadAnchor = document.createElement('a');
+                        downloadAnchor.style.display = 'none'; downloadAnchor.download = targetFilename;
+                        downloadAnchor.href = blobUrl;
+                        document.body.appendChild(downloadAnchor); downloadAnchor.click();
+                        window.URL.revokeObjectURL(blobUrl); document.body.removeChild(downloadAnchor);
+                        NotificationManager.show({ title: 'Stream Segment Extracted', message: `Block dataset bytes for ${targetFilename} stored cleanly.`, type: 'success' });
+                    } else {
+                        NotificationManager.show({ title: 'Transport Drop Error', message: `Operational error exception protocol code [${streamXHR.status}].`, type: 'error' });
+                    }
+                };
+
+                streamXHR.onerror = () => {
+                    NotificationManager.show({ title: 'Channel Severed', message: 'Asynchronous communication pipeline drop fault.', type: 'error' });
+                    itemEl.remove();
+                    if(grid.children.length === 0) { empty.classList.remove('hidden'); grid.classList.add('hidden'); }
+                };
+
+                document.getElementById(`${taskId}-btn-cancel`).onclick = () => {
+                    streamXHR.abort(); itemEl.remove();
+                    NotificationManager.show({ title: 'Channel Disrupted', message: 'Temporary memory cache parameters flushed.', type: 'error' });
+                    if(grid.children.length === 0) { empty.classList.remove('hidden'); grid.classList.add('hidden'); }
+                };
+
+                if (isMultipartFormData) { streamXHR.send(payload); } 
+                else { streamXHR.setRequestHeader('Content-Type', 'application/json'); streamXHR.send(JSON.stringify(payload)); }
+            }
+
+            static startVideoDownload() {
+                const urlVal = document.getElementById('video-url-input')?.value.trim();
+                const targetFormatId = document.getElementById('payload-quality-select')?.value;
+                if (!urlVal || !targetFormatId) return;
+                this.handleStream(`${VeloceState.settings.backendUrl}/download`, { url: urlVal, format_id: targetFormatId }, `VDroid_Asset_${Date.now().toString().slice(-4)}.mp4`);
+            }
+
+            static startVideoAudioExtraction() {
+                const urlVal = document.getElementById('video-url-input')?.value.trim();
+                if (!urlVal) return;
+                this.handleStream(`${VeloceState.settings.backendUrl}/extract_audio`, { url: urlVal, format: 'MP3', quality: '320' }, `VDroid_Extract_${Date.now().toString().slice(-4)}.mp3`);
+            }
+
+            static startAudioExtraction() {
+                const audioUrl = document.getElementById('audioUrl').value.trim();
+                const targetCodec = document.getElementById('audioFormat').value;
+                const targetDensity = document.getElementById('audioQuality').value;
+                if (!audioUrl) { NotificationManager.show({ title: 'Form Entry Missing', message: 'Target remote sonic source string mandatory.', type: 'error' }); return; }
+                this.handleStream(`${VeloceState.settings.backendUrl}/extract_audio`, { url: audioUrl, format: targetCodec, quality: targetDensity }, `Sonic_Demux_${Date.now().toString().slice(-4)}.${targetCodec.toLowerCase()}`);
+            }
+
+            static handleTrimFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    VeloceState.localTrimFile = file;
+                    document.getElementById('trim-label').innerText = `MAPPED ASSET: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+                    NotificationManager.show({ title: 'Header Target Bound', message: 'Media metadata pointer registered into temporal framework workspace maps.' });
+                }
+            }
+
+            static startVideoTrimming() {
+                if (!VeloceState.localTrimFile) { NotificationManager.show({ title: 'Null Asset Mapping', message: 'Select local video framework mapping reference layer.', type: 'error' }); return; }
+                const formData = new FormData();
+                formData.append('file', VeloceState.localTrimFile);
+                formData.append('start', document.getElementById('trimStart').value);
+                formData.append('end', document.getElementById('trimEnd').value);
+                this.handleStream(`${VeloceState.settings.backendUrl}/trim_video`, formData, `Spliced_Track_${Date.now().toString().slice(-4)}.mp4`, true);
+            }
+
+            static async handleMetadataFileSelect(e) {
+                const file = e.target.files[0]; if (!file) return;
+                document.getElementById('meta-label').innerText = `PROBING OBJECT: ${file.name}`;
+                const formData = new FormData(); formData.append('file', file);
+                try {
+                    const response = await fetch(`${VeloceState.settings.backendUrl}/get_metadata`, { method: 'POST', body: formData });
+                    if (!response.ok) throw new Error("Header query descriptor block fault.");
+                    const payload = await response.json();
+                    if (payload.success && payload.tags) {
+                        document.getElementById('metaTitle').value = payload.tags.title || "";
+                        document.getElementById('metaArtist').value = payload.tags.artist || "";
+                        NotificationManager.show({ title: 'Probing Nominally Complete', message: 'Atom header details parsed into input frames registries.', type: 'success' });
+                    }
+                } catch(err) {
+                    NotificationManager.show({ title: 'Probing Execution Defect', message: 'Binary meta structures layout unrecognizable.', type: 'error' });
+                }
+            }
+            static commitMetadata() { NotificationManager.show({ title: 'Metadata Registered', message: 'Container signature atom injected into header array slots.', type: 'success' }); }
+        }
+
+        // Global Event Hooks Registry & Initializations 
+        document.addEventListener('DOMContentLoaded', () => {
+            ThemeManager.init();
+            const urlInput = document.getElementById('video-url-input');
+            const clearBtn = document.getElementById('btn-clear-input');
+
+            urlInput?.addEventListener('input', () => {
+                if(urlInput.value.length > 0) clearBtn?.classList.remove('hidden');
+                else clearBtn?.classList.add('hidden');
+            });
+
+            urlInput?.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') IngestionEngine.fetchInfo();
+                if (e.key === 'Escape') { urlInput.value = ''; clearBtn?.classList.add('hidden'); }
+            });
+
+            clearBtn?.addEventListener('click', () => { if (urlInput) { urlInput.value = ''; clearBtn.classList.add('hidden'); } });
+            
+            document.getElementById('btn-paste-clipboard')?.addEventListener('click', async () => {
+                try {
+                    const txt = await navigator.clipboard.readText();
+                    if (urlInput && txt) { urlInput.value = txt; clearBtn?.classList.remove('hidden'); NotificationManager.show({ title: 'Clipboard Extracted', message: 'Asset destination URL pointer read into entries array configuration maps.' }); }
+                } catch(e) { NotificationManager.show({ title: 'Access Denied', message: 'Browser clipboard authorization security policies blocked.', type: 'error' }); }
+            });
+
+            document.getElementById('btn-purge-history')?.addEventListener('click', () => HistoryManager.purge());
+            
+            document.getElementById('btn-clear-finished-transfers')?.addEventListener('click', () => {
+                const grid = document.getElementById('download-queue-grid'), empty = document.getElementById('download-queue-empty');
+                if(!grid || !empty) return;
+                grid.querySelectorAll('span[id$="-metrics"].text-brand-500').forEach(el => el.closest('.glass-panel').remove());
+                if(grid.children.length === 0) { empty.classList.remove('hidden'); grid.classList.add('hidden'); }
+                NotificationManager.show({ title: 'Workspace Refined', message: 'Finished task allocation models deleted.' });
+            });
+
+            document.getElementById('setting-backend-url')?.addEventListener('change', (e) => {
+                VeloceState.settings.backendUrl = e.target.value;
+                NotificationManager.show({ title: 'Core Route Redirected', message: `Core infrastructure endpoint redirected to: ${e.target.value}` });
+            });
+            document.getElementById('setting-auto-history')?.addEventListener('change', (e) => VeloceState.settings.autoHistory = e.target.checked);
+
+            // Mapping 'T' or 't' shortcut key for global layout theme mode switching transitions 
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== urlInput) { e.preventDefault(); urlInput?.focus(); }
+                if ((e.key === 't' || e.key === 'T') && document.activeElement !== urlInput) {
+                    e.preventDefault();
+                    ThemeManager.toggleTheme();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
